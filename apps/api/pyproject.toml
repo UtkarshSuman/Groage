@@ -1,0 +1,103 @@
+# PYPROJECT.TOML
+# Central configuration file for a Python project.
+#
+# - Stores project metadata and dependencies.
+# - Configures build systems and development tools.
+# - Used by tools like uv, Hatchling, Pytest, Ruff and MyPy.
+# 
+
+[project]
+name = "grocery-agent-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+
+# Hatchling is the build tool used to package this project.
+# It is installed when a build is performed.
+requires = ["hatchling"]
+
+# Specifies which backend performs the package build.
+build-backend = "hatchling.build"
+
+# INTERVIEW QUESTION:
+# build backend: A tool that converts a Python project into
+# distributable formats such as wheel or source distributions.
+
+[tool.hatch.build.targets.wheel]
+
+# Specifies which source package should be included
+# when creating the wheel distribution.
+#
+# src/app is the application source package.
+# This is part of the src-layout project structure.
+packages = ["src/app"]
+
+# wheel: A wheel (.whl) is a built Python distribution
+# that can be installed using pip or other package managers.
+
+
+[tool.pytest.ini_options]
+
+# Tells Pytest where to search for test files.
+# Here, all tests are organized inside the tests directory.
+testpaths = ["tests"]
+
+# Pytest is a Python testing framework.
+# It helps verify that application functions work correctly.
+
+# COMMAND:
+# uv run pytest
+
+
+
+[tool.ruff]
+
+# Maximum recommended line length for Python source code.
+line-length = 100
+
+# Ruff is a fast Python linter and code formatter.
+# It helps maintain clean, consistent and error-free code.
+
+
+[tool.ruff.lint]
+
+# Specifies which categories of linting rules Ruff should enable.
+select = [
+    "E",      # pycodestyle errors: Python style problems
+    "F",      # Pyflakes: undefined names and unused imports
+    "I",      # isort: import organization
+    "B",      # flake8-bugbear: common programming mistakes
+    "UP",     # pyupgrade: suggests modern Python syntax
+    "ASYNC"   # flake8-async: common async programming issues
+]
+
+# COMMAND:
+# uv run ruff check .
+
+
+[tool.mypy]
+
+# Enables strict type checking.
+# This activates a comprehensive set of type-checking rules.
+strict = true
+
+# Enables the Pydantic MyPy plugin.
+# Helps MyPy understand Pydantic models and their type behavior.
+plugins = ["pydantic.mypy"]
+
+# MyPy is a static type checker.
+# It checks type annotations without executing the application.
+
+# EXAMPLE:
+# def add(a: int, b: int) -> int:
+#     return a + b
+
+# COMMAND:
+# uv run mypy src/
+
+# Ruff: Python linter and formatter.
+# MyPy: Static type checker for Python. 
+#  wheel:  A distributable Python package format (.whl).
+
